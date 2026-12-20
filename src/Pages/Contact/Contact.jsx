@@ -1,59 +1,161 @@
-import React from 'react'
-import { MdOutlineAlternateEmail } from "react-icons/md";
-import { FaPhone } from "react-icons/fa6";
-import { FaLocationDot } from "react-icons/fa6";
-import { FaGithub, FaLinkedin, FaFacebook, FaHackerrank } from "react-icons/fa";
-import { MdEmail } from "react-icons/md";
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { LuSendHorizonal } from "react-icons/lu";
 
+const ContactForm = () => {
+  const [loading, setLoading] = useState(false);
 
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm();
 
-const Contact = () => {
+  const onSubmit = async (data) => {
+    setLoading(true);
+    try {
+      const response = await fetch(
+        "https://formsubmit.co/ajax/Syedyaamin1604@gmail.com",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        },
+      );
+
+      const result = await response.json();
+
+      if (result.success) {
+        alert("Message sent!");
+        reset();
+      } else {
+        alert("Failed to send message.");
+      }
+    } catch {
+      alert("Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <>
-      <div className='pt-14 pb-10 lg:mx-20'>
-        <h1 className='text-blue-400 text-2xl text-center font-bold mt-14 mb-3 lg:text-5xl'>Contact With Me</h1>
-        <div className='mx-2 flex flex-col items-center lg:flex-row lg:justify-between gap-5 xl:gap-16'>
-          <div className='border-2 border-black w-full mt-5 rounded-xl px-4 bg-blue-950'>
-            <p className='text-sky-300 font-base text-sm sm:text-base text-center w-full mt-4'>If you have any questions or concerns, please don't hesitate to contact me. I am open to any work opportunities that align with my skills and interests.</p>
-            <form className='text-sky-300'>
-              <div className='mt-5'>
-                <label className='text-xl md:text-3xl font-normal'>Your Name:</label><br />
-                <input className='text-base md:text-2xl text-blue-400 outline-none h-10 md:h-12 w-full rounded-xl bg-black border-2 border-blue-400 px-2 mt-2' type="text" /><br />
+      {loading && (
+        <div className="absolute inset-0 top-0 bg-zinc-800/90 backdrop-blur-sm flex items-center justify-center z-99">
+          <div className="h-12 w-12 border-4 border-[var(--accent)] border-t-transparent rounded-full animate-spin" />
+        </div>
+      )}
+
+      <div className="min-h-screen bg-[#0a0a0a] text-white flex items-center justify-center pt-24 px-6">
+        <div className="w-full max-w-3xl text-center relative">
+          {/* Header */}
+          <h2 className="reveal-top text-4xl md:text-5xl font-bold mb-4 tracking-tight">
+            Get in Touch
+          </h2>
+          <p className="reveal-bottom text-zinc-400 text-sm md:text-base mb-12 max-w-md mx-auto leading-relaxed">
+            Have a project in mind or just want to say hi? Drop me a message
+            below.
+          </p>
+
+          {/* Form */}
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className={`reveal-bottom space-y-4 transition-all duration-300 ${
+              loading ? "blur-sm pointer-events-none" : ""
+            }`}
+          >
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+              {/* Full Name */}
+              <div className="group text-left">
+                <label className="block text-[10px] uppercase tracking-widest text-zinc-500 font-bold mb-2 group-focus-within:text-[var(--accent)]">
+                  Full Name
+                </label>
+                <input
+                  {...register("fullName", { required: "Name is required" })}
+                  placeholder="John Doe"
+                  className={`w-full bg-transparent border-b py-2 focus:outline-none ${
+                    errors.fullName
+                      ? "border-red-500"
+                      : "border-zinc-800 focus:border-zinc-400"
+                  }`}
+                />
+                {errors.fullName && (
+                  <span className="text-[10px] text-red-500 uppercase">
+                    {errors.fullName.message}
+                  </span>
+                )}
               </div>
-              <div className='mt-3'>
-                <label className='text-xl md:text-3xl font-normal'>Your Email:</label><br />
-                <input className='text-base md:text-2xl text-blue-400 outline-none h-10 md:h-12 w-full rounded-xl bg-black border-2 border-blue-400 px-2 mt-2' type="email" /><br />
+
+              {/* Email */}
+              <div className="group text-left">
+                <label className="block text-[10px] uppercase tracking-widest text-zinc-500 font-bold mb-2 group-focus-within:text-[var(--accent)]">
+                  Email Address
+                </label>
+                <input
+                  {...register("email", {
+                    required: "Email is required",
+                    pattern: {
+                      value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                      message: "Invalid email address",
+                    },
+                  })}
+                  placeholder="john@example.com"
+                  className={`w-full bg-transparent border-b py-2 focus:outline-none ${
+                    errors.email
+                      ? "border-red-500"
+                      : "border-zinc-800 focus:border-zinc-400"
+                  }`}
+                />
+                {errors.email && (
+                  <span className="text-[10px] text-red-500 uppercase">
+                    {errors.email.message}
+                  </span>
+                )}
               </div>
-              <div className='mt-3'>
-                <label className='text-xl md:text-3xl font-normal'>Your Message:</label><br />
-                <textarea className='text-base md:text-2xl text-blue-400 outline-none h-36 w-full rounded-xl bg-black border-2 border-blue-400 px-2 mt-2' id="textarea"></textarea><br />
-              </div>
-              <button className='text-blue-400 border-2 border-blue-400 bg-black px-6 py-3 rounded-3xl text-md font-bold my-5 hover:bg-blue-400 hover:text-black hover:border-black' type='submit'>Send Message</button>
-            </form>
-          </div>
-          <div className='mt-10 w-full px-5'>
-            <h1 className='text-sm md:text-xl text-white flex justify-start items-center gap-2 lg:text-3xl'>
-              <span className='p-2 border-2 border-black bg-blue-400 text-black rounded-full text-left hover:border-blue-400 hover:bg-black hover:text-blue-400 social-icon'><MdOutlineAlternateEmail /></span> Syedyaamin1604@gmail.com</h1>
-            <h1 className='text-sm md:text-xl text-white flex justify-start items-center gap-2 mt-2 lg:mt-7 lg:text-3xl'>
-              <span className='p-2 border-2 border-black bg-blue-400 text-black rounded-full text-left hover:border-blue-400 hover:bg-black hover:text-blue-400 social-icon' ><FaPhone />
-              </span>
-              +92 3482300194</h1>
-            <h1 className='text-sm md:text-xl text-white flex justify-start items-center gap-2 mt-2 lg:text-3xl lg:mt-7'>
-              <span className='p-2 border-2 border-black bg-blue-400 text-black rounded-full text-left hover:border-blue-400 hover:bg-black hover:text-blue-400 social-icon'><FaLocationDot />
-              </span>
-              District Central, Karachi, Pakistan</h1>
-            <div className='mt-4 text-md min-[450px]:text-xl sm:text-3xl lg:text-4xl xl:text-5xl lg:mt-10 flex justify-start lg:justify-start items-center gap-3'>
-              <span className='p-2 border-2 border-blue-400 bg-black text-blue-400 rounded-xl hover:border-black hover:text-black hover:bg-blue-400 social-icon '><FaGithub /></span>
-              <span className='p-2 border-2 border-blue-400 bg-black text-blue-400 rounded-xl hover:border-black hover:text-black hover:bg-blue-400 social-icon '><FaLinkedin /></span>
-              <span className='p-2 border-2 border-blue-400 bg-black text-blue-400 rounded-xl hover:border-black hover:text-black hover:bg-blue-400 social-icon '><FaFacebook /></span>
-              <span className='p-2 border-2 border-blue-400 bg-black text-blue-400 rounded-xl hover:border-black hover:text-black hover:bg-blue-400 social-icon '><FaHackerrank /></span>
-              <span className='p-2 border-2 border-blue-400 bg-black text-blue-400 rounded-xl hover:border-black hover:text-black hover:bg-blue-400 social-icon '><MdEmail /></span>
             </div>
-          </div>
+
+            {/* Message */}
+            <div className="group text-left">
+              <label className="block text-[10px] uppercase tracking-widest text-zinc-500 font-bold mb-2 group-focus-within:text-[var(--accent)]">
+                Message
+              </label>
+              <textarea
+                {...register("message", { required: "Please enter a message" })}
+                rows="4"
+                placeholder="How can I help you?"
+                className={`w-full bg-transparent border-b py-2 resize-none focus:outline-none ${
+                  errors.message
+                    ? "border-red-500"
+                    : "border-zinc-800 focus:border-zinc-400"
+                }`}
+              />
+              {errors.message && (
+                <span className="text-[10px] text-red-500 uppercase">
+                  {errors.message.message}
+                </span>
+              )}
+            </div>
+
+            {/* Submit */}
+            <div className="flex justify-center pt-6">
+              <button
+                type="submit"
+                className="flex items-center gap-2 bg-[var(--accent)]
+                         hover:bg-[var(--accent-hover)] font-bold
+                         py-3 px-8 rounded-lg transition-all
+                         shadow-[0_0_20px_rgba(37,99,235,0.4)]
+                         hover:shadow-[0_0_30px_rgba(37,99,235,0.6)]
+                         active:scale-95"
+              >
+                Send Message
+                <LuSendHorizonal />
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </>
-  )
-}
-
-export default Contact
+  );
+};
+export default ContactForm;
