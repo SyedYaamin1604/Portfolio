@@ -7,7 +7,7 @@ import About from "./Pages/About/About";
 import Contact from "./Pages/Contact/Contact";
 import Projects from "./Pages/Projects/Projects";
 import NotFound from "./Pages/Not Found/NotFound";
-import PageLoader from "./Pages/Loader";
+import PageLoader from "./Components/Loader";
 import "animate.css";
 
 // Inter

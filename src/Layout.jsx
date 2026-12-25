@@ -2,14 +2,16 @@ import React, { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom"; // Add useLocation here
 import Navbar from "./Components/Navbar";
 import Footer from "./Components/Footer";
-import PageLoader from "./Pages/Loader";
+import PageLoader from "./Components/Loader";
 import useScrollReveal from "./Hooks/useScrollReveal";
+import Backdrop from "./Components/Backdrop";
+import useTilt3D from "./Hooks/useTilt3D";
 import "animate.css";
 import "./index.css";
 
 const FADE_MS = 500;
 
-const durationFor = (path) => (path === "/" ? 5000 : 2000);
+const durationFor = (path) => (path === "/" ? 3000 : 2000);
 
 const Layout = () => {
   const { pathname } = useLocation();
@@ -29,6 +31,7 @@ const Layout = () => {
     return () => clearTimeout(timer);
   }, [phase, pathname]);
 
+  useTilt3D();
   useScrollReveal(phase !== "loading", pathname, phase);
 
   useEffect(() => {
@@ -49,8 +52,12 @@ const Layout = () => {
   return (
     <div id="div" className="bg-fixed bg-center">
       <div className="bg-[var(--background-primary)] min-h-[100vh]">
+        <Backdrop />
+        <div className="scroll-bar" />
         <Navbar />
-        {loading ? <PageLoader home={pathname === "/"} /> : <Outlet />}
+        {loading ? <PageLoader home={pathname === "/"} /> : <div key={pathname} className="page-3d">
+          <Outlet />
+        </div>}
         {reveal && !loading && <Footer />}
         {phase !== "done" && (
           <PageLoader home={pathname === "/"} hidden={!loading} />

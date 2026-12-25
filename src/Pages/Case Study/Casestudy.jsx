@@ -1,5 +1,5 @@
 // import React, { useState, useEffect } from "react";
-// import CaseStudyBg from "../../assets/CaseStudyBg.png";
+// import CaseStudyBg from "../../assets/casestudybg.png";
 // import { IoClose, IoRocketSharp } from "react-icons/io5";
 // import { Link, useParams } from "react-router-dom";
 
@@ -803,7 +803,7 @@
 
 
 import React, { useState, useEffect } from "react";
-import CaseStudyBg from "../../assets/CaseStudyBg.png";
+import CaseStudyBg from "../../assets/casestudybg.png";
 import { IoClose, IoRocketSharp } from "react-icons/io5";
 import { Link, useParams } from "react-router-dom";
 

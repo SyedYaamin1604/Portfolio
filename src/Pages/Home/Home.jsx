@@ -3,22 +3,24 @@ import image from "../../assets/SyedYaamin.png";
 import pimage01 from "../../assets/onsitedesignlabs.jpeg";
 import pimage02 from "../../assets/onsitedigitalagency.jpeg";
 import "animate.css";
+import Hero3D from "../../Components/Hero3D";
+import FlipCard from "../../Components/FlipCard";
+import SkillsHive from "../../Components/SkillsHive";
+import Orbit from "../../Components/Orbit";
 import { Link } from "react-router-dom";
 import { GoDotFill } from "react-icons/go";
 import {
   FaArrowRight,
   FaCode,
   FaEnvelope,
-  FaReact,
 } from "react-icons/fa";
-import { RiNextjsFill, RiTailwindCssFill } from "react-icons/ri";
-import { DiMongodb } from "react-icons/di";
 
 const Home = () => {
   return (
     <>
       {/* Section 1 Start */}
-      <div className="mt-10 lg:mt-16 xl:mt-20 min-h-[87vh] w-full flex flex-col-reverse md:flex-row justify-center items-center gap-6 md:gap-10 lg:gap-16 px-3 md:px-6 lg:px-10 xl:px-16 py-10">
+      <div className="relative isolate mt-10 lg:mt-16 xl:mt-20 min-h-[87vh] w-full flex flex-col-reverse md:flex-row justify-center items-center gap-6 md:gap-10 lg:gap-16 px-3 md:px-6 lg:px-10 xl:px-16 py-10">
+        <Hero3D />
         <div
           id="Left"
           className="reveal-left text-white flex flex-col justify-center items-center md:items-start gap-2 w-full lg:w-[600px] min-[520px]:w-[510px] mt-5"
@@ -59,12 +61,14 @@ const Home = () => {
             </button>
           </div>
         </div>
+        <div className="sway">
         <div
           id="Right"
+          data-tilt
           className="reveal-right max-w-[400px] bg-gray-400/60 rounded-md p-3 relative mt-6"
         >
           <img className="reveal-left rounded-xl" src={image} alt="SyedYaamin" />
-          <div className="reveal-left text-white absolute bg-[var(--background-secondary)] flex justify-center items-center gap-3 p-3 rounded-md bottom-0 left-0 min-[510px]:-bottom-4 min-[510px]:-left-4">
+          <div data-depth className="reveal-left text-white absolute bg-[var(--background-secondary)] flex justify-center items-center gap-3 p-3 rounded-md bottom-0 left-0 min-[510px]:-bottom-4 min-[510px]:-left-4">
             <span className="bg-[#2B7BAA80] text-[var(--accent)] p-2 rounded-sm">
               <FaCode className="text-xl" />
             </span>
@@ -74,11 +78,13 @@ const Home = () => {
             </span>
           </div>
         </div>
+        <Orbit />
+        </div>
       </div>
       {/* Section 1 End */}
 
       {/* Section 2 Start */}
-      <div className="min-h-[100vh] py-16 px-3 sm:px-10 lg:p-16">
+      <div data-scroll className="min-h-[100vh] py-16 px-3 sm:px-10 lg:p-16">
         <div className="flex justify-between items-center text-[var(--font-color)] border-b-2 border-b-gray-700 p-2">
           <div className="flex flex-col justify-start items-start gap-1">
             <h2 className="reveal-top uppercase text-[var(--accent)] font-semibold italic">
@@ -98,81 +104,26 @@ const Home = () => {
           </h3>
         </div>
         <div className="w-full min-h-[60vh] mt-10 flex flex-wrap justify-center items-center gap-10">
-          <div className="reveal-left w-[550px] min-h-[40vh] lg:h-[60vh] flex flex-col justify-start items-start gap-6 p-3 rounded-xl bg-[var(--background-secondary)] cursor-pointer social-icon">
-            <img
-              className="reveal-left h-[30vh] lg:h-[50vh] w-full rounded-xl opacity-80"
-              src={pimage01}
-              alt="Professional Work"
-            />
-            <div className="reveal-left flex justify-between items-start w-full">
-              <span className="reveal-left flex flex-col justify-start items-start gap-1">
-                <h1 className="text-[var(--font-color)] font-semibold">
-                  Onsite Design Labs Portfolio
-                </h1>
-                <h2 className="text-gray-400 text-[14px]">
-                  React | Tailwind | Framer Motion
-                </h2>
-              </span>
-              <p className="reveal-left border-2 border-gray-400 text-[var(--font-color)] text-xs px-2">
-                2025
-              </p>
-            </div>
-          </div>
-          <div className="reveal-right w-[550px] min-h-[40vh] lg:h-[60vh] flex flex-col justify-start items-start gap-6 p-3 rounded-xl bg-[var(--background-secondary)] cursor-pointer social-icon">
-            <img
-              className="reveal-right h-[30vh] lg:h-[50vh] w-full rounded-xl opacity-80"
-              src={pimage02}
-              alt="Professional Work"
-            />
-            <div className="reveal-right flex justify-between items-start w-full">
-              <span className="reveal-right flex flex-col justify-start items-start gap-1">
-                <h1 className="text-[var(--font-color)] font-semibold">
-                  Onsite Digital Agency Portfolio
-                </h1>
-                <h2 className="text-gray-400 text-[14px]">
-                  React | Tailwind |{" "}
-                </h2>
-              </span>
-              <p className="reveal-right border-2 border-gray-400 text-[var(--font-color)] text-xs px-2">
-                2025
-              </p>
-            </div>
-          </div>
+          <FlipCard image={pimage01} title="Onsite Design Labs Portfolio" tech="React | Tailwind | Framer Motion" year="2025" />
+          <FlipCard image={pimage02} title="Onsite Digital Agency Portfolio" tech="React | Tailwind" year="2025" />
         </div>
       </div>
       {/* Section 2 End */}
 
       {/* Section 3 Start */}
-      <div className="min-h-[70vh] p-10 bg-[var(--background-secondary)] w-full mt-10 flex flex-col justify-center items-center gap-5">
+      <div data-scroll className="min-h-[70vh] p-10 bg-[var(--background-secondary)] w-full mt-10 flex flex-col justify-center items-center gap-5">
         <h2 className="reveal-top uppercase text-[var(--accent)] text-xl font-semibold italic text-center">
           Specialities
         </h2>
         <h1 className="reveal-top text-3xl md:text-4xl lg:text-5xl font-extrabold italic text-[var(--font-color)] text-center">
           Expertise & Skills
         </h1>
-        <div className="flex flex-wrap justify-center items-center gap-8 mt-5 stagger-children">
-          <div className="reveal-bottom w-[180px] py-7 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <DiMongodb className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">MongoDB</h1>
-          </div>
-          <div className="reveal-bottom w-[180px] py-7 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <RiNextjsFill className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">NextJS</h1>
-          </div>
-          <div className="reveal-bottom w-[180px] py-7 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <FaReact className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">React</h1>
-          </div>
-          <div className="reveal-bottom w-[180px] py-7 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-primary)] hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <RiTailwindCssFill className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">Tailwind</h1>
-          </div>
-        </div>
+        <SkillsHive />
       </div>
       {/* Section 3 End */}
 
       {/* Section 4 Start */}
-      <div className="p-2 lg:p-10 mt-10 min-h-[60vh] lg:min-h-[80vh] w-full flex flex-col justify-center items-center gap-5 text-center border-b-2 border-gray-700">
+      <div data-scroll className="p-2 lg:p-10 mt-10 min-h-[60vh] lg:min-h-[80vh] w-full flex flex-col justify-center items-center gap-5 text-center border-b-2 border-gray-700">
         <p className="reveal-top text-3xl text-[var(--accent)] p-4 rounded-full bg-[#2B7BAA80]">
           <FaEnvelope />
         </p>

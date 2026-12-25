@@ -393,14 +393,14 @@ const Projects = () => {
 
               {/* Image */}
               <div
-                className={`reveal-right ${project.reverse ? "lg:order-1" : "lg:order-2"} aspect-video bg-white/[0.03] border border-white/[0.07] rounded-xl overflow-hidden relative group`}
+                data-tilt
+                className={`reveal-right ${project.reverse ? "lg:order-1" : "lg:order-2"} aspect-[21/10] self-center w-full bg-white/[0.03] border border-white/[0.07] rounded-xl overflow-hidden relative group`}
               >
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#050505] to-transparent opacity-40" />
               </div>
             </div>
           ))}

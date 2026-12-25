@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import image from "../../assets/SyedYaamin.png";
 import "animate.css";
+import SkillsHive from "../../Components/SkillsHive";
 import { RiNextjsFill, RiTailwindCssFill } from "react-icons/ri";
 import { SiExpress, SiMui, SiPostman } from "react-icons/si";
 import { RiBootstrapFill } from "react-icons/ri";
@@ -71,76 +72,9 @@ const About = () => {
       {/* Section 1 End */}
 
       {/* Section 2 Start */}
-      <div className="py-20 px-4 lg:px-20">
-        <h1 className="reveal-top text-3xl text-center md:text-left md:text-4xl font-bold text-[var(--font-color)] pb-1 italic border-b-4 border-[var(--accent)] md:w-fit">
-          Technical Expertise
-        </h1>
-        <p className="reveal-top mt-3 text-gray-400 text-center md:text-left">
-          The tools and frameworks I use to bring ideas of life. I specialize in
-          the modern Javascript ecosystem.
-        </p>
-        <div className="flex flex-wrap justify-center items-center gap-2 md:gap-10 mt-10 stagger-children">
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <DiMongodb className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">MongoDB</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <SiExpress className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">Express JS</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <TbBrandNodejs className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">Node JS</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <FaReact className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">React</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <RiNextjsFill className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">NextJS</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <FaAngular className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">Angular</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <FaJsSquare className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">JavaScript</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <BiLogoTypescript className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">TypeScript</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <RiTailwindCssFill className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">Tailwind</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <SiMui className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">Material Ui</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <RiBootstrapFill className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">BootStrap</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <SiPostman className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">Postman</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <IoLogoFirebase className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">Firebase</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <FaGitAlt className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">Git</h1>
-          </div>
-          <div className="reveal-bottom w-[150px] md:w-[240px] py-5 md:py-10 flex flex-col justify-center items-center gap-2 rounded-lg bg-[var(--background-secondary)] border-2 border-[var(--accent)] hover:border-none hover:bg-[var(--accent-hover)] text-[var(--accent)] hover:text-[var(--font-color)] cursor-pointer social-icon">
-            <FaGithub className="text-4xl font-bold" />
-            <h1 className="text2xl font-semibold">Github</h1>
-          </div>
-        </div>
+      <div data-scroll className="w-full px-4 py-14 text-center text-[var(--font-color)]">
+        <h1 className="reveal-top text-3xl md:text-4xl font-bold italic">Technical Expertise</h1>
+        <SkillsHive />
       </div>
       {/* Section 2 End */}
 
